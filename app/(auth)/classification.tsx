@@ -29,12 +29,12 @@ const classification = () => {
             <Text style={styles.idText}>Access you courses and view your attendances</Text>
           </View>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.container} onPress={()=>{router.push("/(auth)/login")}}>
+        <TouchableOpacity style={styles.container} onPress={()=>{router.push("/(auth)/register")}}>
           <View >
             <FontAwesome5 name="chalkboard-teacher" size={90} color="blue" />
           </View>
           <View style={{ gap: 10}}>
-            <Text style={[styles.idText, {fontSize: 18, color: "#090909e9",}]}>I am a Student</Text>
+            <Text style={[styles.idText, {fontSize: 18, color: "#090909e9",}]}>I am a Lecturer</Text>
             <Text style={styles.idText}>Manage Classes</Text>
           </View>
         </TouchableOpacity>

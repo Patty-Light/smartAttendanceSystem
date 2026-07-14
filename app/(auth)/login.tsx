@@ -19,16 +19,18 @@ const login = () => {
     <SafeAreaView style={{ backgroundColor: "#fff", flex: 1, padding: 20 }}>
       <StatusBar barStyle="default" />
       <View style={{ gap: 20, }}>
-        <Image source={img} resizeMode='contain' style={{ width: 200, height: 80 }} />
-        <View style={{marginBottom: 10}}>
+        <View style={{ alignItems: "center", padding: 5 }}>
+          <Image source={img} resizeMode='contain' style={{ width: 200, height: 80 }} />
+        </View>
+        <View style={{ marginBottom: 10 }}>
           <Text style={styles.title}>Choose Your Role</Text>
           <Text style={styles.subtitle}>Select how you want to continue</Text>
         </View>
 
-        <View style={styles.emailContainer}>
+        <View >
           <Text style={styles.text1}> Email Address</Text>
           <View style={styles.inputContainer1}>
-            <Ionicons name="mail-outline" size={20} color='#800000' />
+            <Ionicons name="mail-outline" size={20} color={!email ? "#94A3B8" : "#1A56DB"} />
             <TextInput placeholder="E-mail"
               autoCapitalize='none'
               keyboardType="email-address"
@@ -38,22 +40,46 @@ const login = () => {
           </View>
         </View>
 
-        <View style={styles.passwordContainer}>
+        <View style={{ marginBottom: 10 }}>
           <Text style={styles.text1}>Password</Text>
           <View style={styles.inputContainer1}>
-            <Ionicons name="lock-closed-outline" size={20} color='#800000' />
+            <Ionicons name="lock-closed-outline" size={20} color={!password ? "#94A3B8" : "#1A56DB"} />
             <View style={styles.inputContainer11}>
               <TextInput placeholder="Password"
                 secureTextEntry={!showPassword}
                 value={password}
                 onChangeText={setPassword} />
               <TouchableOpacity onPress={() => { setShowpassword(!showPassword) }}>
-                <Ionicons name={(showPassword) ? "eye" : "eye-off"} size={20} color='#800000' />
+                <Ionicons name={(showPassword) ? "eye" : "eye-off"} size={20} color={!password ? "#94A3B8" : "#1A56DB"} />
               </TouchableOpacity>
             </View>
           </View>
         </View>
 
+        <View style={{ alignItems: "flex-end" }}>
+          <TouchableOpacity>
+            <Text style={{ color: "#1A56DB" }}>Forgot Password?</Text>
+          </TouchableOpacity>
+        </View>
+
+        <TouchableOpacity style={styles.button}>
+          <Text style={[styles.text1, { color: "#fff" }]}>Login</Text>
+        </TouchableOpacity>
+
+        <View style={styles.continueCon}>
+          <View style={styles.line}></View>
+          <Text style={{ color: "#64748B" }}>Or continue with</Text>
+          <View style={styles.line}></View>
+        </View>
+
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+          <TouchableOpacity style={styles.continueB}>
+            <Text style={[styles.text1, { color: "#fff" }]}>Google</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.continueB}>
+            <Text style={[styles.text1, { color: "#fff" }]}>Facebook</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </SafeAreaView>
   )
@@ -66,25 +92,19 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: "bold",
     // textAlign: "center",
-    color: "#090909e9",
+    color: "#0F172A",
     marginBottom: 6,
   },
   subtitle: {
     fontSize: 14,
     fontWeight: "bold",
     // textAlign: "center",
-    color: "#25383ccf",
+    color: "#475569",
     marginBottom: 6,
   },
   text1: {
-    fontSize: 18,
-  },
-  emailContainer: {
-    // marginBottom: 15,
-  },
-
-  passwordContainer: {
-    // marginBottom: 35,
+    fontSize: 16,
+    color: "#475569",
   },
 
   inputContainer1: {
@@ -105,7 +125,33 @@ const styles = StyleSheet.create({
     width: width * 0.80,
     justifyContent: "space-between",
     // backgroundColor: "red",
-
-
+  },
+  button: {
+    borderRadius: 20,
+    backgroundColor: "#1A56DB",
+    padding: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 30,
+  },
+  continueCon: {
+    flexDirection: "row",
+    gap: 5,
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 30,
+  },
+  line: {
+    width: width * 0.3,
+    borderWidth: 1,
+    backgroundColor: "#E2E8F0"
+  },
+  continueB: {
+    borderRadius: 25,
+    backgroundColor: "#1A56DB",
+    padding: 15,
+    alignItems: "center",
+    justifyContent: "center",
+    width: width * 0.4,
   },
 })
