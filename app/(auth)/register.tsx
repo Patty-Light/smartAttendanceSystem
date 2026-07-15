@@ -4,10 +4,11 @@ import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import img from "@/assets/images/webcapz-logo-1.png"
 import Checkbox from 'expo-checkbox';
+import { router } from 'expo-router'
 
 
 const { width } = Dimensions.get("window")
-const { height } = Dimensions.get("window")
+
 
 const register = () => {
   const [firstname, setfirstname] = useState('')
@@ -127,12 +128,12 @@ const register = () => {
             </TouchableOpacity>
           </View>
 
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => router.push("/login")}>
             <Text style={{ color: "#1A56DB", fontSize: 12 }}>Login</Text>
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={styles.button}>
+        <TouchableOpacity style={styles.button} onPress={() => router.replace("/home")}>
           <Text style={[styles.text1, { color: "#fff" }]}>Sign Up</Text>
         </TouchableOpacity>
 

@@ -51,23 +51,14 @@ export default function Index() {
       FlatListRef.current?.scrollToIndex({ index: currentIndex + 1, animated: true })
     } else {
       console.log("Onboarding completed");
-      // router.push("/(auth)");
-      router.replace("/(auth)/classification")
+      router.replace("/classification")
     }
   }
 
-  // const PrevButton = () => {
-  //   if (currentIndex > 0) {
-  //     setCurrentIndex(currentIndex - 1);
-  //     FlatListRef.current?.scrollToIndex({ index: currentIndex - 1, animated: true });
-  //   } else {
-  //     console.log("This is the first slide")
-  //   }
-  // }
 
   const skip = ()=>{
     console.log("skip completed");
-    router.replace("/(auth)/classification")
+    router.replace("/classification")
   }
 
   const handleScroll = (event: any) => {
@@ -140,7 +131,6 @@ export default function Index() {
 
   return (
     <SafeAreaView style={{ backgroundColor: "#fff", flex: 1 }}>
-      <StatusBar barStyle="default" />
       <FlatList
         ref={FlatListRef}
         data={slide}

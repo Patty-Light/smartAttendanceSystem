@@ -11,33 +11,38 @@ const { height } = Dimensions.get("window")
 
 const classification = () => {
   return (
-    <SafeAreaView style={{ backgroundColor: "#fff", flex: 1,  gap: 25, padding: 40 }}>
+    <SafeAreaView style={{ backgroundColor: "#fff", flex: 1, gap: 25, padding: 40 }}>
       <StatusBar barStyle="default" />
-      <View 
-      style={{padding: 8}}
+      <View
+        style={{ padding: 8 }}
       >
         <Text style={styles.title}>Choose Your Role</Text>
         <Text style={styles.subtitle}>Select how you want to continue</Text>
       </View>
       <View style={{ gap: 30 }}>
-        <TouchableOpacity style={styles.container} onPress={()=>{router.push("/(auth)/login")}}>
+        <TouchableOpacity style={styles.container} onPress={() => { router.push("/login") }}>
           <View>
             <MaterialCommunityIcons name="account-school" size={95} color="blue" />
           </View>
-          <View style={{gap: 10}}>
-            <Text style={[styles.idText, {fontSize: 18, color: "#090909e9",}]}>I am a Student</Text>
+          <View style={{ gap: 10 }}>
+            <Text style={[styles.idText, { fontSize: 18, color: "#090909e9", }]}>I am a Student</Text>
             <Text style={styles.idText}>Access you courses and view your attendances</Text>
           </View>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.container} onPress={()=>{router.push("/(auth)/register")}}>
+        <TouchableOpacity style={styles.container} onPress={() => { router.push("/register") }}>
           <View >
             <FontAwesome5 name="chalkboard-teacher" size={90} color="blue" />
           </View>
-          <View style={{ gap: 10}}>
-            <Text style={[styles.idText, {fontSize: 18, color: "#090909e9",}]}>I am a Lecturer</Text>
+          <View style={{ gap: 10 }}>
+            <Text style={[styles.idText, { fontSize: 18, color: "#090909e9", }]}>I am a Lecturer</Text>
             <Text style={styles.idText}>Manage Classes</Text>
           </View>
         </TouchableOpacity>
+        <View style={{flexDirection: "row", justifyContent: "flex-end", }}>
+          <TouchableOpacity onPress={()=> router.push("/adminLogin")}>
+            <Text style={{ fontSize: 12, color: "blue", textDecorationLine: "underline", letterSpacing: 1.5, fontWeight: "bold"  }}>Admin</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </SafeAreaView>
   )
@@ -89,6 +94,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
     color: "#25383ccf",
     lineHeight: 20,
-    
+
   },
 })

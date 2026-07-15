@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import img from "@/assets/images/webcapz-logo-1.png";
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 
 
 
@@ -62,7 +63,7 @@ const login = () => {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={styles.button}>
+        <TouchableOpacity style={styles.button} onPress={() => router.push("/attendance")}>
           <Text style={[styles.text1, { color: "#fff" }]}>Login</Text>
         </TouchableOpacity>
 
