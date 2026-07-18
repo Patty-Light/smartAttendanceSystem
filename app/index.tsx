@@ -1,4 +1,4 @@
-import { FlatList, Text, View, Image, Dimensions, StyleSheet, StatusBar, TouchableOpacity } from "react-native";
+import { FlatList, Text, View, Image, Dimensions, StyleSheet, StatusBar, TouchableOpacity, useWindowDimensions } from "react-native";
 import onboard1 from "@/assets/images/ONB12.png";
 import onboard2 from "@/assets/images/ONB2.jpg";
 import onboard3 from "@/assets/images/ONB3.png";
@@ -9,8 +9,10 @@ import { router } from "expo-router";
 
 
 
+// const { width } =useWindowDimensions("window")
+// const { width } = useWindowDimensions();
+// const { height} = useWindowDimensions();
 const { width } = Dimensions.get("window")
-const { height } = Dimensions.get("window")
 
 const slide = [
   {
@@ -40,6 +42,8 @@ const slide = [
 ]
 
 export default function Index() {
+
+  // const { width } = useWindowDimensions();
 
   const [currentIndex, setCurrentIndex] = useState(0)
 
@@ -79,7 +83,8 @@ export default function Index() {
           marginHorizontal: 15,
           marginVertical: 30,
           gap: 20,
-          padding: 15,
+          paddingHorizontal: 15,
+          paddingVertical: 0
         }}>
         <Image source={item.img} style={styles.ONB} resizeMode="cover" />
         <View style={{marginBottom: 10, gap:20}}>
@@ -150,7 +155,7 @@ export default function Index() {
 const styles = StyleSheet.create({
   ONB: {
     width: width * 0.85,
-    height: height * 0.45,
+    height: width * 0.97,
     borderRadius: 30,
     marginBottom: 10,
   },
@@ -174,7 +179,7 @@ const styles = StyleSheet.create({
     marginBottom: 50,
   },
   paginationDot: {
-    height: 12,
+    height: 10,
     width: 32,
     borderRadius: 4,
     backgroundColor: "#A3B8CC"
@@ -189,8 +194,8 @@ const styles = StyleSheet.create({
     alignItems: "center"
   },
   button: {
-    width: width* 0.5,
-    height: height* 0.05,
+    width: width* 0.4,
+    height: width * 0.13,
     borderRadius: 15,
     backgroundColor: "#1A56DB",
     justifyContent: "center",
