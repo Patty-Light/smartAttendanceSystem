@@ -1,20 +1,46 @@
-import { StyleSheet, Text, View, StatusBar, Image, TouchableOpacity, Dimensions, TextInput } from 'react-native'
+import { StyleSheet, Text, View, StatusBar, Image, TouchableOpacity, Dimensions, TextInput , Alert} from 'react-native'
 import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import img from "@/assets/images/webcapz-logo-1.png";
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
+import { signIn } from '@/services/auth';
 
 
 
 const { width } = Dimensions.get("window")
-const { height } = Dimensions.get("window")
+// const { height } = Dimensions.get("window")
+
+const {role} = useLocalSearchParams<{
+  role: "student" | "lecturer";
+}>();
 
 const login = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowpassword] = useState(false);
+
+  const handleLogin = async () => {
+  try {
+    const { profile } = await signIn(
+      email,
+      password,
+      role as "student" | "lecturer"
+    );
+
+    if (profile.role === "student") {
+      router.replace("/(tabs)/home");
+    }
+
+    if (profile.role === "teacher") {
+      router.replace("/(tabs)/home");
+    }
+  } catch (err: any) {
+    Alert.alert("Login Failed", err.message);
+  }
+};
 
   return (
     <SafeAreaView style={{ backgroundColor: "#fff", flex: 1, padding: 20 }}>

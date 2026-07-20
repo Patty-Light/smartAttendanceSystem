@@ -72,7 +72,7 @@ const notification = () => {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={{ backgroundColor: "#ebeaea", height: width * 1.35, borderRadius: 20 }}>
+      <ScrollView contentContainerStyle={{ backgroundColor: "#ebeaea",  borderTopLeftRadius: 20, padding: 15 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderTopLeftRadius: 20, borderTopRightRadius: 20, backgroundColor: "#fff", height: width * 0.13, padding: 15 }}>
           <TouchableOpacity>
             <Text>All</Text>

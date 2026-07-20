@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons, FontAwesome5 } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
+// import { re } from '@/services/auth';
 
 
 const { width } = Dimensions.get("window")
@@ -20,7 +21,12 @@ const classification = () => {
         <Text style={styles.subtitle}>Select how you want to continue</Text>
       </View>
       <View style={{ gap: 30 }}>
-        <TouchableOpacity style={styles.container} onPress={() => { router.push("/login") }}>
+        <TouchableOpacity style={styles.container} onPress={() =>
+          router.push({
+            pathname: "/login",
+            params: { role: "student" },
+          })
+        }>
           <View>
             <MaterialCommunityIcons name="account-school" size={95} color="blue" />
           </View>
@@ -29,7 +35,12 @@ const classification = () => {
             <Text style={styles.idText}>Access you courses and view your attendances</Text>
           </View>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.container} onPress={() => { router.push("/register") }}>
+        <TouchableOpacity style={styles.container} onPress={() =>
+          router.push({
+            pathname: "/register",
+            params: { role: "lecturer" },
+          })
+        }>
           <View >
             <FontAwesome5 name="chalkboard-teacher" size={90} color="blue" />
           </View>
@@ -38,9 +49,14 @@ const classification = () => {
             <Text style={styles.idText}>Manage Classes</Text>
           </View>
         </TouchableOpacity>
-        <View style={{flexDirection: "row", justifyContent: "flex-end", }}>
-          <TouchableOpacity onPress={()=> router.push("/adminLogin")}>
-            <Text style={{ fontSize: 12, color: "blue", textDecorationLine: "underline", letterSpacing: 1.5, fontWeight: "bold"  }}>Admin</Text>
+        <View style={{ flexDirection: "row", justifyContent: "flex-end", }}>
+          <TouchableOpacity onPress={() =>
+          router.push({
+            pathname: "/adminLogin",
+            params: { role: "admin" },
+          })
+        }>
+            <Text style={{ fontSize: 12, color: "blue", textDecorationLine: "underline", letterSpacing: 1.5, fontWeight: "bold" }}>Admin</Text>
           </TouchableOpacity>
         </View>
       </View>

@@ -1,10 +1,11 @@
-import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Dimensions, TextInput, StatusBar, Image } from 'react-native'
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity, Dimensions, TextInput, StatusBar, Image, Alert } from 'react-native'
 import { Ionicons, Feather } from '@expo/vector-icons'
 import React, { useState } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import img from "@/assets/images/webcapz-logo-1.png"
 import Checkbox from 'expo-checkbox';
 import { router } from 'expo-router'
+import { registerUser } from '@/services/auth'
 
 
 const { width } = Dimensions.get("window")
@@ -20,6 +21,24 @@ const register = () => {
   const [showpassword, setshowpassword] = useState(false)
   const [showcompassword, setshowcompassword] = useState(false)
   const [checked, setChecked] = useState(false);
+
+  const handleRegister = async () => {
+    try {
+      await registerUser({
+        firstName: firstname,
+        lastName: lastname,
+        email,
+        password,
+        phoneNo: phoneno,
+        role: "student",
+      });
+
+      Alert.alert("Success", "Account created successfully.");
+      router.replace("/login");
+    } catch (err: any) {
+      Alert.alert("Registration Failed", err.message);
+    }
+  };
 
 
   return (
@@ -117,8 +136,7 @@ const register = () => {
           </View>
         </View>
 
-        <View style={{ alignItems: "center", flexDirection: "row", justifyContent: "space-between" }}>
-          <View style={{ alignItems: "center", flexDirection: "row", gap: 5, justifyContent: "center" }}>
+          <View style={{ alignItems: "center", flexDirection: "row", gap: 5, }}>
             <Checkbox
               value={checked}
               onValueChange={setChecked}
@@ -128,27 +146,22 @@ const register = () => {
             </TouchableOpacity>
           </View>
 
-          <TouchableOpacity onPress={() => router.push("/login")}>
-            <Text style={{ color: "#1A56DB", fontSize: 12 }}>Login</Text>
-          </TouchableOpacity>
-        </View>
+          
+
 
         <TouchableOpacity style={styles.button} onPress={() => router.replace("/home")}>
           <Text style={[styles.text1, { color: "#fff" }]}>Sign Up</Text>
         </TouchableOpacity>
 
-        <View style={styles.continueCon}>
+        {/* <View style={styles.continueCon}>
+          <View style={styles.line}></View><Text>Already have an account</Text>
           <View style={styles.line}></View>
-          <Text style={{ color: "#64748B" }}>Or continue with</Text>
-          <View style={styles.line}></View>
-        </View>
+        </View> */}
 
-        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <TouchableOpacity style={styles.continueB}>
-            <Text style={[styles.text1, { color: "#fff" }]}>Google</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.continueB}>
-            <Text style={[styles.text1, { color: "#fff" }]}>Facebook</Text>
+        <View style={{  alignItems: "center", flexDirection: "row" , justifyContent: 'center' }}>
+          <Text>Already have an account ? </Text>
+          <TouchableOpacity onPress={() => router.push("/login")}>
+            <Text style={{ color: "#1A56DB", fontSize: 15 }}>Login</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
